@@ -99,7 +99,7 @@ jobs:
         run: |
           source config/x6833b.env
           sudo apt-get update
-          sudo apt-get install -y aria2 curl jq pigz python3 python3-venv unzip zip android-sdk-libsparse-utils
+          sudo apt-get install -y aria2 curl erofs-utils jq pigz python3 python3-venv unzip zip android-sdk-libsparse-utils
           mkdir -p "$TOOLS_DIR" "$WORK_DIR/raw_imgs" "$WORK_DIR/extracted" "$OUT_DIR"
           python3 -m venv "$TOOLS_DIR/vivo_venv"
           "$TOOLS_DIR/vivo_venv/bin/pip" install --no-cache-dir pycryptodome requests
@@ -146,7 +146,7 @@ jobs:
             OUT=$("$TOOLS_DIR/vivo_venv/bin/python" scripts/VivoOtaTracker.py -t phone -m "$MODEL" -d "$DEV" -v "$BASE_VER" -a "$DONOR_ANDROID" --isfull true)
             echo "$OUT"
             URL=$(echo "$OUT" | awk '/Download URL:/ {print $3}' | tr -d '\r')
-            VER=$(echo "$OUT" | awk '/Version:/ {print $2}' | tr -cd 'A-Za-z0-9._-')
+            VER=$(echo "$OUT" | awk '/^  Version:/ {print $2}' | head -n 1 | tr -cd 'A-Za-z0-9._-')
             if [ -z "$URL" ]; then
               echo "::error::Failed to resolve official vivo OriginOS 6 OTA URL!"
               exit 1
@@ -248,6 +248,14 @@ jobs:
             MP=$(cat "$WORK_DIR/extracted/config/${part}_mount_point" 2>/dev/null || echo "/${part}")
             echo "Repacking ${part}.img (EROFS -z${COMP}, --mount-point=${MP})..."
             "$TOOLS_DIR/mkfs.erofs" \
+              -z"${COMP}" \
+              -T 1230768000 \
+              --mount-point="${MP}" \
+              --fs-config-file="$WORK_DIR/extracted/config/${part}_fs_config" \
+              --file-contexts="$WORK_DIR/extracted/config/${part}_file_contexts" \
+              "$WORK_DIR/repacked/${part}.img" \
+              "$WORK_DIR/extracted/${part}" || \
+            mkfs.erofs \
               -z"${COMP}" \
               -T 1230768000 \
               --mount-point="${MP}" \

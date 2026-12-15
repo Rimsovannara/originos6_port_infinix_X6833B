@@ -931,7 +931,26 @@ def sync_erofs_configs(
         raise RuntimeError(f"fs_config match rate for {part} is only {hit_pct:.1f}%! Refusing to pack.")
 
     write_lines(fs_cfg, new_fs_lines)
-    write_lines(fc_cfg, existing_fc)
+    # Deduplicate and verify every file_contexts regex is valid POSIX ERE so mkfs.erofs never segfaults
+    clean_fc: list[str] = []
+    seen_fc_pat: set[str] = set()
+    for ln in existing_fc:
+        s = ln.strip()
+        if not s or s.startswith("#"):
+            continue
+        parts = s.split()
+        if len(parts) < 2:
+            continue
+        pat, ctx = parts[0], parts[-1]
+        if pat in seen_fc_pat or not is_valid_selinux_ctx(ctx):
+            continue
+        try:
+            re.compile(pat)
+        except re.error:
+            pat = "/" + escape_fc_path(unescape_fc_path(pat).lstrip("/"))
+        seen_fc_pat.add(pat)
+        clean_fc.append(f"{pat} {ctx}")
+    write_lines(fc_cfg, clean_fc)
     return fs_cfg, fc_cfg
 
 
