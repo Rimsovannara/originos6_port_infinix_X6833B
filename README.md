@@ -12,11 +12,12 @@
 | Item | Value |
 | :--- | :--- |
 | **Target** | Infinix Note 30 (`X6833B`, `MT6789`) |
-| **Donor** | Official vivo `PD2408` (`sysupgrade.vivo.com.cn`) |
+| **Donor** | Official vivo X200 Pro (`PD2408`, `16.1.19.14.W10.V000L1`) |
 | **Android** | Android 16 (OriginOS 6) |
 | **Base Vendor** | Stock XOS 14 (`VNDK 31`, Linux `5.10.209`) |
 | **Partitions** | `system` (+ `vgc`/`oem`), `product`, `system_ext` |
 | **GApps** | Google Mobile Services framework supported |
+| **Status** | Experimental / Build-verified (`TRUE_RC=0` ARMv8.2-A, `FULL_SECILC_RC=0`); live boot currently blocked by vivo's proprietary `vfcheck` (`vfcheck will reboot survival`) embedded in vivo's `/system/bin/init` on non-vivo hardware |
 
 ---
 
