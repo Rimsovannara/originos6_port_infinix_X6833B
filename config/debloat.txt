@@ -28,6 +28,12 @@ system/system/app/VivoWallet*
 system/system/priv-app/VivoWallet*
 
 # Removable third-party / carrier preloads & flagship local LLM/AI weights (keeps super inside 7.6 GiB budget)
+system/system/custom/app/*
+system/system/custom/data-app/*
+system/system/custom/preload/*
+system/system/custom/del-app/*
+system/system/custom/apk/*
+system/system/custom/media/*
 system/system/data-app/*
 system/system/preload/*
 system/system/del-app/*
