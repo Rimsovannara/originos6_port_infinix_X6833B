@@ -113,6 +113,11 @@ jobs:
           find "$TOOLS_DIR/erofs" -type f -name 'extract.erofs' -exec cp {} "$TOOLS_DIR/extract.erofs" \;
           find "$TOOLS_DIR/erofs" -type f -name 'mkfs.erofs' -exec cp {} "$TOOLS_DIR/mkfs.erofs" \;
           chmod +x "$TOOLS_DIR/extract.erofs" "$TOOLS_DIR/mkfs.erofs"
+
+          curl -fsSL "https://github.com/sekaiacg/erofs-tools/releases/download/v1.8.10-251217/erofs-utils-v1.8.10-gee46dd74-251217-Linux_x86_64.zip" -o "$TOOLS_DIR/erofs-1810.zip"
+          unzip -o "$TOOLS_DIR/erofs-1810.zip" -d "$TOOLS_DIR/erofs1810"
+          find "$TOOLS_DIR/erofs1810" -type f -name 'mkfs.erofs' -exec cp {} "$TOOLS_DIR/mkfs.erofs.1810" \;
+          chmod +x "$TOOLS_DIR/mkfs.erofs.1810"
           ls -lh "$TOOLS_DIR"
 
       - name: Extract official VNDK 31 APEX from Google AOSP reference GSI
@@ -247,6 +252,7 @@ jobs:
           for part in system product system_ext; do
             MP=$(cat "$WORK_DIR/extracted/config/${part}_mount_point" 2>/dev/null || echo "/${part}")
             echo "Repacking ${part}.img (EROFS -z${COMP}, --mount-point=${MP})..."
+            ulimit -s unlimited || true
             "$TOOLS_DIR/mkfs.erofs" \
               -z"${COMP}" \
               -T 1230768000 \
@@ -255,7 +261,7 @@ jobs:
               --file-contexts="$WORK_DIR/extracted/config/${part}_file_contexts" \
               "$WORK_DIR/repacked/${part}.img" \
               "$WORK_DIR/extracted/${part}" || \
-            mkfs.erofs \
+            "$TOOLS_DIR/mkfs.erofs.1810" \
               -z"${COMP}" \
               -T 1230768000 \
               --mount-point="${MP}" \

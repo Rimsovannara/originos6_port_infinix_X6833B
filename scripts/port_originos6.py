@@ -464,14 +464,12 @@ def patch_selinux_mapping_31(work_dir: Path, repo_dir: Path, stats: dict) -> Non
             mp = se_dir / "mapping"
             mp.mkdir(parents=True, exist_ok=True)
             cil_p = mp / "31.0.cil"
-            if not cil_p.exists():
-                cil_p.write_text("", encoding="utf-8")
-                injected.append(f"{part}/etc/selinux/mapping/31.0.cil")
+            cil_p.write_text("", encoding="utf-8")
+            injected.append(f"{part}/etc/selinux/mapping/31.0.cil(emptied)")
             if part == "system_ext":
                 comp_p = mp / "31.0.compat.cil"
-                if not comp_p.exists():
-                    comp_p.write_text("", encoding="utf-8")
-                    injected.append(f"{part}/etc/selinux/mapping/31.0.compat.cil")
+                comp_p.write_text("", encoding="utf-8")
+                injected.append(f"{part}/etc/selinux/mapping/31.0.compat.cil(emptied)")
 
     log(f"SELinux 31.0 mapping check: injected={injected}")
     stats["selinux_mapping_31_injected"] = injected
