@@ -27,15 +27,41 @@ system/system/priv-app/VivoPay*
 system/system/app/VivoWallet*
 system/system/priv-app/VivoWallet*
 
-# Removable third-party / carrier preloads (keeps super comfortably inside 7.97 GiB budget)
+# Removable third-party / carrier preloads & flagship local LLM/AI weights (keeps super inside 7.6 GiB budget)
 system/system/data-app/*
 system/system/preload/*
+system/system/del-app/*
 product/data-app/*
 product/preload/*
+product/del-app/*
 vgc/data-app/*
 vgc/preload/*
+vgc/del-app/*
 oem/data-app/*
 custom/data-app/*
+# Flagship BlueLM / Jovi local LLM model weights (1.5-2.5 GiB on X200 Pro, unsupported on MT6789 NPU)
+system/system/etc/*bluelm*
+system/system/etc/*llm*
+system/system/etc/ai*
+system/system/etc/vivo_ai*
+system/system/priv-app/*BlueLM*
+system/system/priv-app/*Copilot*
+system/system/priv-app/*Jovi*
+system/system/app/*BlueLM*
+system/system/app/*Copilot*
+system/system/app/*Jovi*
+system/system/priv-app/*AiEngine*
+system/system/priv-app/*AiAgent*
+system/system/app/*AiEngine*
+system/system/app/*AiAgent*
+product/etc/*bluelm*
+product/etc/*llm*
+product/priv-app/*BlueLM*
+product/priv-app/*Copilot*
+product/priv-app/*Jovi*
+product/app/*BlueLM*
+product/app/*Jovi*
+# China-only Vivo bloat apps (preserves Launcher, Atomic Widgets, Control Center, Gallery, Settings, Clock, Files, Notes, Weather)
 system/system/app/VivoUnionPay*
 system/system/app/VivoGame*
 system/system/app/VivoLive*
@@ -45,5 +71,24 @@ system/system/app/VivoReader*
 system/system/app/VivoBrowser*
 system/system/app/VivoTips*
 system/system/app/Email*
+system/system/app/BBKCloud*
+system/system/app/VivoCloud*
+system/system/app/AppStore*
+system/system/app/GameCenter*
+system/system/app/VivoHealth*
+system/system/app/VivoOffice*
+system/system/app/VivoCar*
 system/system/priv-app/VivoPush*
 system/system/priv-app/VivoAd*
+system/system/priv-app/VivoBrowser*
+system/system/priv-app/VivoVideo*
+system/system/priv-app/VivoMusic*
+system/system/priv-app/VivoHealth*
+system/system/priv-app/VivoCar*
+system/system/priv-app/AppStore*
+system/system/priv-app/GameCenter*
+system/system/media/video/*
+system/system/media/livewallpaper/*
+product/media/video/*
+system_ext/priv-app/*qcc*
+system_ext/bin/qcc*

@@ -227,6 +227,8 @@ jobs:
             $EXTRA_ARGS
           rm -f "$WORK_DIR/com.android.vndk.v31.apex"
           cat "$WORK_DIR/extracted/port_report.json"
+          echo "=== Top 20 largest directories in extracted tree ==="
+          du -sm "$WORK_DIR/extracted/system/system"/* "$WORK_DIR/extracted/system/system/priv-app"/* "$WORK_DIR/extracted/system/system/app"/* "$WORK_DIR/extracted/product"/* "$WORK_DIR/extracted/system_ext"/* 2>/dev/null | sort -rn | head -n 20 || true
           for req in \
             "$WORK_DIR/extracted/product/overlay/X6833BFrameworkResOverlay.apk" \
             "$WORK_DIR/extracted/system/system/etc/init/init.x6833b_originos6.rc" \
