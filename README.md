@@ -40,3 +40,7 @@
 - **X6833B Hardware Tuning:** Signed `X6833BFrameworkResOverlay.apk` (12-bit IPS LCD backlight curve, AOD off), `460 DPI`, true 120 Hz pacing, Mali-G57 Skia Vulkan HWUI, and NXP HIDL 1.2 NFC fix.
 
 </details>
+
+---
+
+*Ported and maintained for `X6833B` by **RimSovannra**.*
